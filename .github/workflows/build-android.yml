@@ -68,6 +68,21 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+      - name: Build unsigned Android App Bundle
+        run: |
+          cd android
+          ./gradlew --no-daemon bundleRelease
+          cd ..
+          cp android/app/build/outputs/bundle/release/app-release.aab OMNIVEX-Intelligence-unsigned.aab
+
+      - name: Upload unsigned AAB build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: OMNIVEX-Android-AAB-UNSIGNED
+          path: OMNIVEX-Intelligence-unsigned.aab
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Publish or update public APK download
         env:
           GH_TOKEN: ${{ github.token }}
