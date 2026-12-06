@@ -19,7 +19,7 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#183451 0,transparent 36%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
 .shell{display:grid;grid-template-columns:255px 1fr;min-height:100vh}.side{background:#091625;border-left:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh}
-.brand{font-size:24px;letter-spacing:2px;color:var(--gold);font-weight:800}.tag{font-size:11px;color:var(--muted);margin:6px 0 28px}
+.brand{display:flex;align-items:center;gap:10px;font-size:24px;letter-spacing:2px;color:var(--gold);font-weight:800}.brand img{width:42px;height:42px;object-fit:contain;border-radius:10px;flex:none}.tag{font-size:11px;color:var(--muted);margin:6px 0 28px}
 .nav button{display:block;width:100%;text-align:right;background:transparent;color:var(--muted);border:0;padding:13px 14px;border-radius:10px;margin:4px 0}
 .nav button.active,.nav button:hover{background:var(--panel2);color:var(--gold)}
 .sidefoot{position:absolute;bottom:22px;color:var(--muted);font-size:12px;line-height:1.8}
@@ -47,7 +47,7 @@ th{color:var(--gold);font-weight:600}.empty{padding:26px;text-align:center;color
 </head>
 <body>
 <div id="authView" class="auth card">
-<div class="brand">OMNIVEX</div><div class="tag">GLOBAL BUSINESS INTELLIGENCE</div>
+<div class="brand"><img src="./icons/omnivex-icon.svg" alt="OMNIVEX AI"><span>OMNIVEX AI</span></div><div class="tag">GLOBAL BUSINESS INTELLIGENCE</div>
 <h2>مرحباً بك في أومنيفكس</h2><p class="muted">سجّل الدخول أو أنشئ حساباً للوصول إلى مساحة عملك.</p>
 <div class="field"><label>البريد الإلكتروني</label><input id="email" type="email" autocomplete="email"></div>
 <div class="field"><label>كلمة المرور</label><input id="password" type="password" autocomplete="current-password"></div>
