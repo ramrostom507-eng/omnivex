@@ -41,8 +41,43 @@ th{color:var(--gold);font-weight:600}.empty{padding:26px;text-align:center;color
 .notice{padding:12px;border-radius:10px;background:#142941;color:var(--muted);font-size:13px;line-height:1.7;margin:12px 0}
 .status{font-size:12px;color:var(--green)}.result{white-space:pre-wrap;line-height:1.9;background:#091726;border:1px solid var(--line);border-radius:12px;padding:16px;min-height:90px}.source-list{display:grid;gap:8px;margin-top:12px}.source-link{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:9px;color:var(--gold);text-decoration:none;overflow-wrap:anywhere}.source-link:hover{background:var(--panel2)}.ai-trust{font-size:12px;color:var(--muted);line-height:1.7;margin-top:10px}
 .hidden{display:none!important}.admin-table{max-height:380px;overflow:auto}
-@media(max-width:900px){.shell{grid-template-columns:1fr}.side{height:auto;position:relative;padding:16px}.sidefoot{display:none}.nav{display:flex;overflow:auto;gap:4px}.nav button{white-space:nowrap;width:auto;margin:0}.main{padding:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.grid,.formgrid,.admin-grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.h1{font-size:22px}}
+/* Responsive safeguards: allow vertical scrolling, prevent page-level horizontal overflow. */
+html{width:100%;max-width:100%;overflow-x:hidden}
+body{width:100%;max-width:100%;overflow-x:hidden}
+.shell,.main,.section,.card,.grid,.admin-grid,.top,.sectionhead,.formgrid{min-width:0;max-width:100%}
+.grid>* ,.admin-grid>* ,.formgrid>*{min-width:0}
+.tablewrap,.admin-table{width:100%;max-width:100%;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tablewrap table,.admin-table table{min-width:580px}
+input,textarea,select,button{max-width:100%}
+@media(max-width:900px){
+ .shell{grid-template-columns:minmax(0,1fr)}
+ .side{height:auto;min-width:0;position:relative;padding:16px}
+ .sidefoot{display:none}
+ .nav{display:flex;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;gap:4px;scrollbar-width:thin}
+ .nav button{flex:0 0 auto;white-space:nowrap;width:auto;margin:0}
+ .main{width:100%;min-width:0;max-width:100%;padding:18px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+ .main{padding:12px}
+ .grid,.formgrid,.admin-grid{grid-template-columns:minmax(0,1fr)}
+ .top{align-items:stretch;flex-direction:column;min-width:0}
+ .top>div{min-width:0;max-width:100%;overflow-wrap:anywhere}
+ .h1{font-size:22px;overflow-wrap:anywhere}
+ .card{padding:14px}
+ .sectionhead{align-items:flex-start;flex-wrap:wrap}
+ .sectionhead>*{min-width:0;max-width:100%}
+ .brand{font-size:20px;letter-spacing:1px;min-width:0}
+ .tag{overflow-wrap:anywhere}
+ .pill{display:inline-block;max-width:100%}
+ .btn{white-space:normal}
+}
+@media(max-width:360px){
+ .main{padding:9px}
+ .card{padding:11px}
+ .brand{font-size:18px}
+ .stat,.admin-stat{font-size:25px}
+}
 </style>
 </head>
 <body>
